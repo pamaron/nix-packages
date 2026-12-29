@@ -4,7 +4,9 @@ Small fixes and packages from [Pamaron](https://pamaron.com), free for anyone to
 
 | Package | What it changes | Original project |
 | --- | --- | --- |
+| [cover-thumbnailer](packages/cover-thumbnailer) | Shows what is inside a folder on its icon, for photos, videos and PDFs | [Cover Thumbnailer](https://github.com/flozz/cover-thumbnailer) by Fabien Loison |
 | [foot](packages/foot) | Removes the padding when the terminal is fullscreen | [foot](https://codeberg.org/dnkl/foot) by Daniel Eklöf |
+| [thunar](packages/thunar) | Keeps plain folder icons in the sidebar and address bar when folder previews are on | [Thunar](https://gitlab.xfce.org/xfce/thunar) by the Xfce team |
 
 ## Try a package
 
@@ -31,10 +33,10 @@ nix run github:pamaron/nix-packages#foot
 }
 ```
 
-Each package has its own overlay, so adding one leaves everything else as it was. An overlay patches the version already in your nixpkgs. It does not install the package, so keep `foot` in your packages as usual.
+Each package has its own overlay, so adding one leaves everything else as it was. The `foot` and `thunar` overlays patch the version already in your nixpkgs. An overlay does not install anything by itself, so keep the package in your config as usual.
 
-Not using Nix? Each package folder has the plain patch and steps for applying it.
+Not using Nix? The [foot](packages/foot) and [thunar](packages/thunar) folders have a plain patch and steps for applying it.
 
 ## Licence
 
-The Nix files are under the [MIT licence](LICENSE). Each patch follows the licence of the project it changes, kept in that package's folder. These packages are unofficial and not connected to the original projects.
+The Nix files are under the [MIT licence](LICENSE). Everything that changes another project follows that project's licence, kept in the package's folder. These packages are unofficial and not connected to the original projects.

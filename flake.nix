@@ -16,16 +16,24 @@
     in
     {
       # One overlay per package, so adding one never changes anything else.
-      overlays.foot = import ./packages/foot/overlay.nix;
+      overlays = {
+        cover-thumbnailer = import ./packages/cover-thumbnailer/overlay.nix;
+        foot = import ./packages/foot/overlay.nix;
+        thunar = import ./packages/thunar/overlay.nix;
+      };
 
       packages = forAllSystems (pkgs: {
-        foot = (self.overlays.foot pkgs pkgs).foot;
+        inherit (pkgs.extend self.overlays.cover-thumbnailer) cover-thumbnailer;
+        inherit (pkgs.extend self.overlays.foot) foot;
+        inherit (pkgs.extend self.overlays.thunar) thunar;
       });
 
       checks = forAllSystems (pkgs: {
         foot = pkgs.callPackage ./packages/foot/test.nix {
           inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) foot;
         };
+        # cover-thumbnailer tests itself while building.
+        inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) cover-thumbnailer thunar;
       });
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt);
