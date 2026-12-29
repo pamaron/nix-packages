@@ -1,0 +1,35 @@
+diff --git a/render.c b/render.c
+index bc1e6ab3..63e936f9 100644
+--- a/render.c
++++ b/render.c
+@@ -4629,10 +4629,11 @@ render_resize(struct terminal *term, int width, int height, uint8_t opts)
+     /* Padding */
+     const int max_pad_x = (width - min_width) / 2;
+     const int max_pad_y = (height - min_height) / 2;
+-    const int pad_left  = min(max_pad_x, scale * term->conf->pad_left);
+-    const int pad_right = min(max_pad_x, scale * term->conf->pad_right);
+-    const int pad_top   = min(max_pad_y, scale * term->conf->pad_top);
+-    const int pad_bottom= min(max_pad_y, scale * term->conf->pad_bottom);
++    const bool zero_padding = term->window->is_fullscreen;
++    const int pad_left  = zero_padding ? 0 : min(max_pad_x, scale * term->conf->pad_left);
++    const int pad_right = zero_padding ? 0 : min(max_pad_x, scale * term->conf->pad_right);
++    const int pad_top   = zero_padding ? 0 : min(max_pad_y, scale * term->conf->pad_top);
++    const int pad_bottom= zero_padding ? 0 : min(max_pad_y, scale * term->conf->pad_bottom);
+ 
+     if (is_floating &&
+         (opts & RESIZE_BY_CELLS) &&
+diff --git a/wayland.c b/wayland.c
+index a47764e4..d1e1d6b4 100644
+--- a/wayland.c
++++ b/wayland.c
+@@ -1147,6 +1147,10 @@ xdg_surface_configure(void *data, struct xdg_surface *xdg_surface,
+         opts |= RESIZE_FORCE;
+ #endif
+ 
++    /* Padding depends on the fullscreen state, even if the size is unchanged */
++    if (was_fullscreen != win->is_fullscreen)
++        opts |= RESIZE_FORCE;
++
+     bool resized = render_resize(term, new_width, new_height, opts);
+ 
+     if (win->configure.is_activated)
