@@ -22,6 +22,9 @@
         thunar = import ./packages/thunar/overlay.nix;
       };
 
+      # Thunar and cover-thumbnailer set up together.
+      nixosModules.thunar = ./packages/thunar/module.nix;
+
       packages = forAllSystems (pkgs: {
         inherit (pkgs.extend self.overlays.cover-thumbnailer) cover-thumbnailer;
         inherit (pkgs.extend self.overlays.foot) foot;
@@ -34,6 +37,14 @@
         };
         # cover-thumbnailer tests itself while building.
         inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) cover-thumbnailer thunar;
+        # The software of a NixOS system that only imports the Thunar module.
+        thunar-module =
+          (lib.nixosSystem {
+            modules = [
+              self.nixosModules.thunar
+              { nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform.system; }
+            ];
+          }).config.system.path;
       });
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt);

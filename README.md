@@ -33,6 +33,8 @@ nix run github:pamaron/nix-packages#foot
 }
 ```
 
+For Thunar with folder previews, add `pamaron.nixosModules.thunar` to your modules instead. It [sets up everything](packages/thunar) in one line.
+
 Each package has its own overlay, so adding one leaves everything else as it was. The `foot` and `thunar` overlays patch the version already in your nixpkgs. An overlay does not install anything by itself, so keep the package in your config as usual.
 
 Not using Nix? The [foot](packages/foot) and [thunar](packages/thunar) folders have a plain patch and steps for applying it.

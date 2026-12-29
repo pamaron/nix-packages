@@ -21,7 +21,9 @@ Only files directly inside the folder count. Hidden files and links are skipped,
 
 ## Install
 
-**NixOS:**
+**The easy way on NixOS:** the [thunar](../thunar) page has one line that sets up these previews together with plain sidebar icons.
+
+**Only the previews:**
 
 ```nix
 nixpkgs.overlays = [ pamaron.overlays.cover-thumbnailer ];
@@ -31,8 +33,6 @@ services.tumbler.enable = true;
 ```
 
 See the [main README](../../README.md) for adding `pamaron` to your flake. Log out and back in to start seeing previews.
-
-Add our [thunar](../thunar) overlay as well to keep the sidebar icons plain.
 
 The original settings app is included, but its music and picture options no longer do anything. The list of ignored folders still works, and it applies to the folders inside the ones you list.
 
